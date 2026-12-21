@@ -15,16 +15,20 @@ export default function App() {
 
   useEffect(() => { loadDashboard().then(setData).catch((e) => setError(e.message)); loadActions().then(setActions) }, [])
 
-  if (error) return <Shell><div className="banner err">⚠ {error}</div></Shell>
-  if (!data) return <div className="loading">Loading dashboard…</div>
+  if (error) return <Shell><div className="banner err" role="alert">⚠ {error}</div></Shell>
+  if (!data) return <div className="loading" role="status">Loading dashboard…</div>
 
-  const goFindings = (sev) => { setSevFilter(sev); setTab('Findings') }
+  const goFindings = (sev) => {
+    setSevFilter(sev)
+    setTab('Findings')
+    requestAnimationFrame(() => document.querySelector('.filters select')?.focus())
+  }
 
   return (
     <Shell data={data}>
-      <div className="tabs">
+      <nav className="tabs" aria-label="Dashboard views">
         {TABS.map((t) => (
-          <button key={t} className={`tab ${tab === t ? 'active' : ''}`} onClick={() => setTab(t)}>
+          <button key={t} aria-pressed={tab === t} className={`tab ${tab === t ? 'active' : ''}`} onClick={() => setTab(t)}>
             {t}
             {t === 'Action Center' && <span className="count">{actions?.stats?.total ?? 0}</span>}
             {t === 'Findings' && <span className="count">{data.summary?.total ?? 0}</span>}
@@ -32,7 +36,7 @@ export default function App() {
             {t === 'Betas' && <span className="count">{data.betas?.length ?? 0}</span>}
           </button>
         ))}
-      </div>
+      </nav>
 
       {data.snapshotErrors?.length > 0 && (
         <div className="banner warn">
@@ -103,7 +107,7 @@ function Overview({ data, goFindings }) {
       </div>
 
       <Section title="Top priorities (critical + high)">
-        {topFindings.length === 0 ? <Empty>No critical or high findings 🎉</Empty> : topFindings.map((f, i) => <FindingRow key={i} f={f} />)}
+        {topFindings.length === 0 ? <Empty>No critical or high findings.</Empty> : topFindings.map((f, i) => <FindingRow key={i} f={f} />)}
       </Section>
 
       <div className="grid cols-2">
@@ -163,14 +167,14 @@ function Findings({ data, sevFilter, setSevFilter }) {
   return (
     <Section title={`Findings (${list.length})`} right={
       <div className="filters">
-        <select value={sevFilter} onChange={(e) => setSevFilter(e.target.value)}>
+        <select aria-label="Severity" value={sevFilter} onChange={(e) => setSevFilter(e.target.value)}>
           <option value="all">all severities</option>
           {SEV_ORDER.map((s) => <option key={s} value={s}>{s}</option>)}
         </select>
-        <select value={cat} onChange={(e) => setCat(e.target.value)}>
+        <select aria-label="Category" value={cat} onChange={(e) => setCat(e.target.value)}>
           {cats.map((c) => <option key={c} value={c}>{c}</option>)}
         </select>
-        <input type="text" placeholder="search…" value={q} onChange={(e) => setQ(e.target.value)} />
+        <input type="text" aria-label="Search findings" placeholder="search…" value={q} onChange={(e) => setQ(e.target.value)} />
       </div>
     }>
       {list.length === 0 ? <Empty>No findings match.</Empty> : list.map((f, i) => <FindingRow key={i} f={f} />)}
@@ -239,7 +243,7 @@ function Limits({ data }) {
           </tbody>
         </table>
       </Section>
-      <Section title="Plan limits reference" right={<button className="tab" onClick={() => setShowRef((v) => !v)}>{showRef ? 'hide' : 'show'} ({(data.planLimitsReference || []).length})</button>}>
+      <Section title="Plan limits reference" right={<button className="tab" aria-expanded={showRef} onClick={() => setShowRef((v) => !v)}>{showRef ? 'hide' : 'show'} ({(data.planLimitsReference || []).length})</button>}>
         {showRef && (
           <table>
             <thead><tr><th>Area</th><th>Metric</th><th>Free</th><th>Paid</th><th>Notes</th></tr></thead>

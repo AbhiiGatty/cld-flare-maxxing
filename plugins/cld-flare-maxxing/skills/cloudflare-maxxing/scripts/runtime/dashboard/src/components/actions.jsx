@@ -114,11 +114,11 @@ export default function ActionCenter({ data, actions }) {
 
       <Section title={`Action center (${visible.length})`} right={
         <div className="filters">
-          <select value={catFilter} onChange={(e) => setCatFilter(e.target.value)}>
+          <select aria-label="Action category" value={catFilter} onChange={(e) => setCatFilter(e.target.value)}>
             <option value="all">all categories</option>
             {Object.entries(CATS).map(([k, v]) => <option key={k} value={k}>{v.label}</option>)}
           </select>
-          <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}>
+          <select aria-label="Action status" value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}>
             <option value="open">open (not done)</option>
             <option value="all">all statuses</option>
             {Object.entries(STATUS).map(([k, v]) => <option key={k} value={k}>{v.label}</option>)}
@@ -146,7 +146,7 @@ export default function ActionCenter({ data, actions }) {
 
       {ignoredList.length > 0 && (
         <div className="ignored-wrap">
-          <button className="ignored-head" onClick={() => setShowIgnored((v) => !v)}>
+          <button aria-expanded={showIgnored} className="ignored-head" onClick={() => setShowIgnored((v) => !v)}>
             {showIgnored ? '▾' : '▸'} Ignored ({ignoredList.length}) <span className="dim">— not counted toward actionable items</span>
           </button>
           {showIgnored && ignoredList.map((a) => (
@@ -173,7 +173,7 @@ function ActionCard({ a, selected, onToggle, onIgnore }) {
   return (
     <div className={`act ${selected ? 'sel' : ''} ${a.status === 'done' ? 'is-done' : ''}`}>
       <label className="act-check">
-        <input type="checkbox" checked={selected} onChange={onToggle} disabled={a.status === 'done'} />
+        <input type="checkbox" aria-label={`Select ${a.title}`} checked={selected} onChange={onToggle} disabled={a.status === 'done'} />
       </label>
       <div className="act-body">
         <div className="act-head">
