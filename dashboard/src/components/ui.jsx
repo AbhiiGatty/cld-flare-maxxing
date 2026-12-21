@@ -2,12 +2,13 @@ import React from 'react'
 import { sevColor } from '../lib/data.js'
 
 export function StatCard({ label, value, sub, accent, onClick }) {
+  const Card = onClick ? 'button' : 'div'
   return (
-    <div className={`card stat ${onClick ? 'clickable' : ''}`} onClick={onClick} style={accent ? { borderTopColor: accent } : undefined}>
-      <div className="stat-value" style={accent ? { color: accent } : undefined}>{value}</div>
-      <div className="stat-label">{label}</div>
-      {sub != null && <div className="stat-sub">{sub}</div>}
-    </div>
+    <Card type={onClick ? 'button' : undefined} className={`card stat ${onClick ? 'clickable' : ''}`} onClick={onClick} style={accent ? { borderTopColor: accent } : undefined}>
+      <span className="stat-value" style={accent ? { color: accent } : undefined}>{value}</span>
+      <span className="stat-label">{label}</span>
+      {sub != null && <span className="stat-sub">{sub}</span>}
+    </Card>
   )
 }
 
