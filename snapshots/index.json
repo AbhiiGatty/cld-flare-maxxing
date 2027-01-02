@@ -1,6 +1,25 @@
 {
-  "latest": "2026-08-04T03-44-24Z",
+  "latest": "2027-01-02T10-17-15Z",
   "runs": [
+    {
+      "stamp": "2027-01-02T10-17-15Z",
+      "generatedAt": "2027-01-02T10:17:38.867Z",
+      "counts": {
+        "zones": 8,
+        "dnsRecords": 174,
+        "workers": 48,
+        "kv": 6,
+        "r2": 5,
+        "d1": 13,
+        "queues": 4,
+        "pages": 10,
+        "zeroTrustSeats": 6,
+        "members": 1,
+        "tokens": 0,
+        "auditEntries": 3000,
+        "errors": 38
+      }
+    },
     {
       "stamp": "2026-08-04T03-44-24Z",
       "generatedAt": "2026-08-04T03:45:05.879Z",
